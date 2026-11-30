@@ -1,0 +1,2 @@
+JeepayUIComponents文件夹是全局通用组件。
+其他项目将依赖此文件夹源代码。 

@@ -1,0 +1,267 @@
+/*
+  1. amount  金额
+  2. quantity 数量
+  3. personal 个人信息
+  4. payMethod 支付方式
+  5. pay-statistics 交易统计
+*/
+#chart-card {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+}
+#chart-card > div {
+  padding: 0 15px 30px;
+  width: 100%;
+}
+#chart-card > div > div {
+  width: 100%;
+  height: 100%;
+  padding: 30px;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+#chart-card .amount {
+  order: 1;
+}
+#chart-card .amount > div {
+  background: linear-gradient(103.57deg, #0c2640 0%, #12375e 100%);
+  display: flex;
+  flex-direction: column;
+}
+#chart-card .amount > div .amount-top {
+  color: rgba(255, 255, 255, 0.6);
+  min-width: 250px;
+}
+#chart-card .amount > div .amount-top .amount-date {
+  width: auto;
+  border-radius: 3px;
+  overflow: hidden;
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 50px;
+}
+#chart-card .amount > div .amount-top .amount-date div {
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 9px 20px;
+}
+#chart-card .amount > div .amount-top .amount-date div:hover {
+  cursor: pointer;
+}
+#chart-card .amount > div .amount-top .amount-date .amount-date-active {
+  background: #1A66FF;
+  color: #fff;
+}
+#chart-card .amount > div .amount-top .amount-list {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+#chart-card .amount > div .amount-top .amount-list p {
+  margin-bottom: 10px;
+}
+#chart-card .amount > div .amount-top .amount-list span {
+  font-size: 20px;
+  color: #fff;
+}
+#chart-card .amount > div .amount-line {
+  width: 100%;
+  height: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 30px 0;
+}
+#chart-card .amount > div #pay-amount {
+  height: 200px;
+}
+#chart-card .quantity {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+}
+#chart-card .quantity .quantity-top {
+  background-color: #1A66FF;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+#chart-card .quantity .quantity-bottom {
+  background-color: #123559;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+#chart-card .quantity .quantity-bottom .quantity-number {
+  margin-bottom: 15px;
+}
+#chart-card .quantity .quantity-number {
+  color: #fff;
+  font-size: 30px;
+  margin-top: 15px;
+}
+#chart-card .quantity .quantity-title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+#chart-card .quantity .quantity-title span {
+  color: rgba(255, 255, 255, 0.6);
+  margin-right: 20px;
+}
+#chart-card .quantity .quantity-title .bi {
+  color: rgba(255, 255, 255, 0.6);
+}
+#chart-card .quantity .quantity-contrast .contrast-text {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  color: #FFCE80;
+}
+#chart-card .quantity .quantity-contrast .contrast-text .ordinary {
+  color: #FF8066;
+}
+#chart-card .quantity .quantity-contrast .contrast-chart {
+  width: 100%;
+  height: 30px;
+  display: flex;
+  flex-direction: row;
+}
+#chart-card .personal {
+  order: 3;
+}
+#chart-card .personal > div {
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+}
+#chart-card .personal > div .personal-line {
+  width: 100%;
+  border-top: 1px solid #ebeff2;
+  margin: 25px 0;
+}
+#chart-card .method {
+  order: 4;
+  height: 530px;
+}
+#chart-card .method > div {
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+#chart-card .pay-statistics {
+  order: 5;
+  height: 530px;
+}
+#chart-card .pay-statistics > div {
+  position: relative;
+  background-color: #fff;
+}
+#chart-card .personal {
+  order: 0;
+}
+@media screen and (min-width: 1024px) {
+  #chart-card .personal {
+    order: 0;
+    width: 100%;
+  }
+  #chart-card .personal > div {
+    display: flex;
+    flex-direction: row;
+  }
+  #chart-card .personal > div .personal-line {
+    width: 0;
+    height: 100%;
+    border-left: 1px solid #ebeff2;
+    margin: 0 25px;
+  }
+  #chart-card .amount {
+    width: 100%;
+  }
+  #chart-card .amount > div {
+    flex-direction: row;
+  }
+  #chart-card .amount > div .amount-line {
+    width: 0;
+    height: 100%;
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    margin: 0 30px;
+  }
+  #chart-card .amount > div #pay-amount {
+    height: 100%;
+  }
+  #chart-card .quantity {
+    width: 285px;
+  }
+  #chart-card .quantity .quantity-top {
+    height: 40%;
+  }
+  #chart-card .quantity .quantity-bottom {
+    height: 60%;
+    position: relative;
+  }
+  #chart-card .quantity .quantity-bottom .quantity-contrast {
+    width: calc(100% - 60px);
+    position: absolute;
+    left: 30px;
+    bottom: 30px;
+  }
+  #chart-card .method {
+    width: calc(100% - 285px);
+  }
+  #chart-card .pay-statistics {
+    width: 100% ;
+    height: 530px;
+  }
+}
+@media screen and (min-width: 1366px) {
+  #chart-card .personal {
+    order: 0;
+    width: 100%;
+  }
+  #chart-card .amount {
+    width: calc(100% - 265px);
+    flex-grow: 1;
+  }
+  #chart-card .quantity {
+    width: 265px;
+  }
+  #chart-card .method {
+    width: 460px;
+  }
+  #chart-card .pay-statistics {
+    width: calc(100% - 460px);
+    flex-grow: 1;
+    height: 530px;
+  }
+}
+@media screen and (min-width: 1600px) {
+  #chart-card .amount {
+    order: 1;
+    width: calc(100% - 270px - 330px);
+    flex-grow: 1;
+  }
+  #chart-card .quantity {
+    order: 2;
+    width: 270px;
+  }
+  #chart-card .personal {
+    order: 3;
+    width: 330px;
+  }
+  #chart-card .personal > div {
+    display: flex;
+    flex-direction: column;
+  }
+  #chart-card .personal > div .personal-line {
+    width: 100%;
+    height: 0;
+    border-top: 1px solid #ebeff2;
+    margin: 25px 0;
+  }
+  #chart-card .method {
+    width: 544px;
+  }
+  #chart-card .pay-statistics {
+    width: calc(100% - 544px);
+    flex-grow: 1;
+  }
+}

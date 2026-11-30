@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0" />
+    <title></title>
+    <!--preload-links-->
+    <!--app-context-->
+  </head>
+  <body>
+    <div id="app"><!--app-html--></div>
+    <script type="module" src="/main.js"></script>
+	<script>
+		
+		// 支持多服务商码牌地址
+		 if(/^\/cashier\/(.+)\/pages\/hub\/(default|h5|lite)\/$/.test(window.location.pathname)){
+			window.location.href= '/cashier/pages/hub/' + window.location.pathname.split('/pages/hub/').slice(-1)[0] + window.location.search
+		 }
+	</script>
+  </body>
+</html>

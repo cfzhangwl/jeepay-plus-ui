@@ -1,0 +1,193 @@
+<!-- 订单详情抽屉 -->
+<template>
+  <a-drawer
+    v-model:visible="vdata.isShow"
+    width="50%"
+    placement="right"
+    :closable="true"
+    title="转账订单详情"
+    @close="vdata.isShow = false"
+  >
+    <a-row justify="space-between" type="flex">
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="应用APPID">{{ vdata.detailData.appId }}</a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="转账订单号">
+            <a-tag color="purple">{{ vdata.detailData.transferId }}</a-tag>
+          </a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="商户转账单号">{{ vdata.detailData.mchOrderNo }}</a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="渠道订单号">{{ vdata.detailData.channelOrderNo }}</a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="金额">
+            <a-tag color="green">{{ vdata.detailData.amount/100 }}</a-tag>
+          </a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="货币代码">{{ vdata.detailData.currency }}</a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="收款账号">
+            <a-tag color="green">{{ vdata.detailData.accountNo }}</a-tag>
+          </a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="收款人姓名">{{ vdata.detailData.accountName }}</a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+
+      <a-col v-if="typeof vdata.detailData.mchOrderFeeAmount != 'undefined'" :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="手续费">
+            <a-tag color="blue">{{ vdata.detailData.mchOrderFeeAmount/100 }}</a-tag>
+          </a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+      <a-col v-if="typeof vdata.detailData.mchOrderFeeAmount != 'undefined'" :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="手续费公式">
+            {{ vdata.detailData.mchFeeRate }}
+          </a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="银行名称">{{ vdata.detailData.bankName }}</a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="转账备注">{{ vdata.detailData.transferDesc }}</a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="订单状态">
+            <a-tag :color="vdata.detailData.state === 0?'blue':vdata.detailData.state === 1?'orange':vdata.detailData.state === 2?'green':'volcano'">
+              {{ vdata.detailData.state === 0?'订单生成':vdata.detailData.state === 1?'转账中':vdata.detailData.state === 2?'转账成功':vdata.detailData.state === 3?'转账失败':vdata.detailData.state === 4?'任务关闭':'未知' }}
+            </a-tag>
+          </a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="转账成功时间">{{ vdata.detailData.successTime }}</a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="创建时间">{{ vdata.detailData.createdAt }}</a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="更新时间">{{ vdata.detailData.updatedAt }}</a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+      <a-divider />
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="接口代码">{{ vdata.detailData.ifCode }}</a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="入账类型">{{ vdata.detailData.entryType == 'WX_CASH'?'微信':vdata.detailData.entryType == 'ALIPAY_CASH'?'支付宝':vdata.detailData.entryType == 'BANK_CARD'?'银行卡':vdata.detailData.entryType == 'BANK_CARD_CORPORATE'?'企业银行卡':vdata.detailData.entryType == 'CHANNEL_CASH'?'渠道预存账户':vdata.detailData.entryType }}</a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+      <a-col :sm="12">
+        <a-descriptions>
+          <a-descriptions-item label="客户端IP">{{ vdata.detailData.clientIp }}</a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+      <a-col :sm="24">
+        <a-descriptions>
+          <a-descriptions-item label="异步通知地址">{{ vdata.detailData.notifyUrl }}</a-descriptions-item>
+        </a-descriptions>
+      </a-col>
+    </a-row>
+    <a-divider />
+    <a-col :sm="12">
+      <a-descriptions>
+        <a-descriptions-item label="渠道订单号">{{ vdata.detailData.channelOrderNo }}</a-descriptions-item>
+      </a-descriptions>
+    </a-col>
+    <a-col :sm="12">
+      <a-descriptions>
+        <a-descriptions-item label="渠道错误码">{{ vdata.detailData.errCode }}</a-descriptions-item>
+      </a-descriptions>
+    </a-col>
+    <a-col :sm="12">
+      <a-descriptions>
+        <a-descriptions-item label="渠道错误描述">{{ vdata.detailData.errMsg }}</a-descriptions-item>
+      </a-descriptions>
+    </a-col>
+    <a-col :sm="24">
+      <span style="color: black;">渠道额外参数:</span>
+      <a-form-item>
+        <a-input
+          v-model:value="vdata.detailData.channelExtra"
+          type="textarea"
+          disabled="disabled"
+          style="height: 100px;color: black;margin-top: 10px;"
+        />
+      </a-form-item>
+    </a-col>
+    <a-divider />
+    <a-col :sm="24">
+      <span style="color: black;">扩展参数:</span>
+      <a-form-item>
+        <a-input
+          v-model:model="vdata.detailData.extParam"
+          type="textarea"
+          disabled="disabled"
+          style="height: 100px;color: black;margin-top: 10px;"
+        />
+      </a-form-item>
+    </a-col>
+  </a-drawer>
+</template>
+<script setup lang="ts">
+  import { API_URL_TRANSFER_ORDER_LIST, req } from '@/api/manage'
+  import {ref, onMounted, reactive, getCurrentInstance} from 'vue'
+// 获取全局函数
+const { $infoBox,$access } = getCurrentInstance()!.appContext.config.globalProperties
+    
+  const vdata =  reactive({
+        detailData: {} as any,
+        isShow: false, // 是否显示弹层/抽屉
+        recordId: null // 更新对象ID
+  })
+
+    defineExpose({show})
+    function show (recordId) {
+        req.getById(API_URL_TRANSFER_ORDER_LIST, recordId).then(res => {
+          vdata.detailData = res
+        })
+        vdata.isShow = true
+      }
+</script>
